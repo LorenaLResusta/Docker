@@ -1,0 +1,47 @@
+# Configuración del sitio Hugo del curso Docker desde cero
+baseURL = "https://lorenalresusta.github.io/Docker/"
+theme = "hugo-book"
+defaultContentLanguage = "es"
+title = "Docker desde cero"
+locale = "es-es"
+copyright = "Docker desde cero · Lorena López Resusta · Curso 2026/27"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+    title = "Docker desde cero"
+
+[params]
+  BookSection = '/'
+  BookToC = true
+  BookSearch = true
+  BookTheme = 'auto'
+  BookComments = false
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+  BookRepo = 'https://github.com/LorenaLResusta/Docker'
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[[languages.es.menus.after]]
+  name = "Portal de FP"
+  url = "https://lorenalresusta.github.io/FP/"
+  weight = 5
+[[languages.es.menus.after]]
+  name = "Documentación de Docker"
+  url = "https://docs.docker.com/"
+  weight = 10
+[[languages.es.menus.after]]
+  name = "Curso de Kubernetes"
+  url = "https://lorenalresusta.github.io/Kubernetes/"
+  weight = 20
