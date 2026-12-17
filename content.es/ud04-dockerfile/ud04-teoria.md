@@ -174,6 +174,32 @@ __pycache__
 > [!CAUTION]
 > Sin `.dockerignore`, un `COPY . .` mete en la imagen tu `.env` con contraseñas o la carpeta `.git` con todo el historial. Cualquiera que tenga la imagen podrá leerlos.
 
+{{< animacion titulo="La caché de capas: el orden importa" alto="240" >}}
+nodos:
+  - {id: i1, x: 200, y: 40, t: "FROM php:8.4-apache", w: 280, h: 34, c: 4}
+  - {id: i2, x: 200, y: 85, t: "COPY composer.json .", w: 280, h: 34, c: 3}
+  - {id: i3, x: 200, y: 130, t: "RUN composer install", w: 280, h: 34, c: 3}
+  - {id: i4, x: 200, y: 175, t: "COPY . .", w: 280, h: 34, c: 1}
+  - {id: s1, x: 470, y: 40, t: "en caché", forma: etiqueta, c: 2}
+  - {id: s2, x: 470, y: 85, t: "en caché", forma: etiqueta, c: 2}
+  - {id: s3, x: 470, y: 130, t: "en caché", forma: etiqueta, c: 2}
+  - {id: s4, x: 470, y: 175, t: "se reconstruye", forma: etiqueta, c: 6}
+  - {id: tot, x: 200, y: 220, t: "", forma: texto, w: 360, h: 20}
+pasos:
+  - texto: "Primera construcción: Docker ejecuta las cuatro instrucciones y guarda cada resultado como una capa."
+    mostrar: [i1, i2, i3, i4, tot]
+    cambiar: {tot: "Tiempo: 95 s"}
+  - texto: "Cambias una línea de tu código PHP y vuelves a construir. Docker comprueba cada instrucción **de arriba abajo**."
+    resaltar: [i4]
+  - texto: "Las tres primeras no han cambiado: las reutiliza **de la caché**. `composer install`, la lenta, no se repite."
+    mostrar: [s1, s2, s3]
+    resaltar: [s1, s2, s3]
+  - texto: "Solo se rehace la capa del código (y todas las de debajo). Por eso: **lo que cambia poco, arriba; tu código, al final**."
+    mostrar: [s4]
+    cambiar: {tot: "Tiempo: 3 s"}
+    resaltar: [s4]
+{{< /animacion >}}
+
 ---
 
 ## 4. Imágenes de verdad: una aplicación PHP

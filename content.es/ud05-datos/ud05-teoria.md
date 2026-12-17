@@ -90,6 +90,32 @@ docker exec bd mariadb -uroot -pcanvia-aco -e "SELECT * FROM foguera.socis;"
 > [!NOTE]
 > Si una imagen declara un volumen (`VOLUME` en su Dockerfile, como `/var/lib/mysql` en MariaDB) y tú no le pones nombre, Docker crea un **volumen anónimo** con un nombre larguísimo. Los datos no se pierden, pero es muy fácil perderles la pista. Pon siempre nombre a tus volúmenes.
 
+{{< animacion titulo="Los datos sobreviven al contenedor si están en un volumen" alto="220" >}}
+nodos:
+  - {id: c1, x: 160, y: 80, t: "mariadb", sub: "contenedor v1", w: 150, h: 60, c: 1}
+  - {id: vol, x: 330, y: 180, t: "volumen datos-bd", sub: "/var/lib/mysql", forma: cilindro, w: 190, h: 60, c: 3}
+  - {id: c2, x: 500, y: 80, t: "mariadb", sub: "contenedor v2", w: 150, h: 60, c: 2}
+  - {id: cap, x: 160, y: 20, t: "capa escribible: se borra con el contenedor", forma: texto, w: 300, h: 20}
+flechas:
+  - {id: f1, de: c1, a: vol, sin: true, discont: true}
+  - {id: f2, de: c2, a: vol, sin: true, discont: true}
+pasos:
+  - texto: "`docker run -v datos-bd:/var/lib/mysql mariadb`: la carpeta de datos del contenedor se guarda en un **volumen** gestionado por Docker."
+    mostrar: [c1, vol, f1]
+  - texto: "Creas tablas e insertas filas. Los datos se escriben en el volumen, **fuera** del contenedor."
+    resaltar: [vol]
+    viaje: [{de: c1, a: vol, t: "INSERT", c: 1}]
+  - texto: "Borras el contenedor (`docker rm -f`). Su capa escribible desaparece… pero el **volumen sigue ahí**."
+    mostrar: [cap]
+    ocultar: [c1, f1]
+    resaltar: [vol]
+  - texto: "Creas un contenedor nuevo (por ejemplo, con una versión más moderna) con el mismo volumen: **los datos siguen ahí**."
+    mostrar: [c2, f2]
+    ocultar: [cap]
+    resaltar: [c2]
+    viaje: [{de: vol, a: c2, t: "tus tablas", c: 3}]
+{{< /animacion >}}
+
 ---
 
 ## 4. Montajes de carpetas

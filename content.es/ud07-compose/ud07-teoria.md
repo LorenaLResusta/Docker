@@ -30,6 +30,31 @@ flowchart LR
 
 Es la diferencia entre dar las indicaciones de palabra cada vez o dejar la receta escrita: cualquiera la sigue igual, se guarda en Git y se mejora con el tiempo.
 
+{{< animacion titulo="docker compose up: un fichero, todo el entorno" alto="230" >}}
+nodos:
+  - {id: yml, x: 90, y: 115, t: "compose.yaml", sub: "2 servicios", w: 140, h: 70, c: 5}
+  - {id: net, x: 400, y: 30, t: "red wordpress_default", forma: etiqueta, c: 3}
+  - {id: vol, x: 400, y: 200, t: "volumen db-datos", forma: cilindro, w: 160, h: 46, c: 3}
+  - {id: wp, x: 310, y: 115, t: "wordpress", sub: ":8080 → 80", w: 130, h: 56, c: 1}
+  - {id: db, x: 500, y: 115, t: "mariadb", sub: "solo red interna", w: 130, h: 56, c: 2}
+flechas:
+  - {id: f1, de: wp, a: db}
+  - {id: f2, de: db, a: vol, sin: true, discont: true}
+pasos:
+  - texto: "Todo el entorno está descrito en un fichero: servicios, puertos, variables, volúmenes y redes."
+    mostrar: [yml]
+  - texto: "`docker compose up -d` crea primero la **red** del proyecto y los **volúmenes**."
+    mostrar: [net, vol]
+    resaltar: [net, vol]
+  - texto: "Arranca `mariadb` y después `wordpress` (por `depends_on`), ya conectados a la red."
+    mostrar: [db, wp, f2]
+    viaje: [{de: yml, a: db, t: "db", c: 2}, {de: yml, a: wp, t: "wordpress", c: 1, tras: 500}]
+  - texto: "WordPress encuentra la base de datos por su nombre de servicio, `db`. Con `docker compose down` se para y se borra todo, **menos el volumen**."
+    mostrar: [f1]
+    resaltar: [f1]
+    viaje: [{de: wp, a: db, t: "db:3306", c: 3}]
+{{< /animacion >}}
+
 ---
 
 ## 2. Tu primer `compose.yaml`: WordPress y MariaDB

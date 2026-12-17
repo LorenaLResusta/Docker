@@ -57,6 +57,26 @@ uid=1000 gid=1000 groups=1000
 > [!CAUTION]
 > Nunca montes el socket de Docker (`-v /var/run/docker.sock:/var/run/docker.sock`) en un contenedor que no sea de total confianza: quien controle ese contenedor controla **todo** Docker y, por tanto, el equipo.
 
+{{< animacion titulo="Por qué no ejecutar como root dentro del contenedor" alto="220" >}}
+nodos:
+  - {id: atk, x: 70, y: 110, t: "Atacante", forma: pc, w: 110, h: 60, c: 6}
+  - {id: app, x: 260, y: 110, t: "app vulnerable", sub: "usuario: root", w: 150, h: 60, c: 1}
+  - {id: host, x: 500, y: 110, t: "Anfitrión", sub: "carpeta montada /datos", forma: cilindro, w: 190, h: 70, c: 4}
+pasos:
+  - texto: "Tu aplicación tiene un fallo que permite ejecutar órdenes. Pasa más a menudo de lo que parece."
+    mostrar: [app, atk]
+  - texto: "El atacante entra en el contenedor. Si el proceso es **root**, él también es root ahí dentro."
+    resaltar: [app]
+    viaje: [{de: atk, a: app, t: "exploit", c: 6}]
+  - texto: "Con una carpeta del anfitrión montada o una mala configuración, root dentro puede **escribir fuera**: el daño salta al servidor."
+    mostrar: [host]
+    resaltar: [host]
+    viaje: [{de: app, a: host, t: "rm -rf", c: 6}]
+  - texto: "Con `USER app` en el Dockerfile, el proceso es un usuario sin privilegios: el mismo fallo **se queda en mucho menos**."
+    cambiar: {app: {sub: "usuario: app (UID 1000)"}, host: {sub: "permiso denegado"}}
+    resaltar: [app]
+{{< /animacion >}}
+
 ---
 
 ## 3. Solo lectura y sin capacidades
