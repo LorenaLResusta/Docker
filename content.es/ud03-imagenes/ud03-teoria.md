@@ -124,6 +124,32 @@ EXPOSE map[80/tcp:{}]                           0B
 
 **Qué observar.** Cada línea es un paso del `Dockerfile` con el que se construyó (unidad 4). Los pasos que solo cambian la configuración (`ENV`, `CMD`, `EXPOSE`) ocupan 0 bytes; los que instalan programas (`RUN`), lo que pesa lo instalado.
 
+{{< animacion titulo="Capas compartidas entre imágenes" alto="240" >}}
+nodos:
+  - {id: l1, x: 170, y: 200, t: "debian:bookworm-slim", sub: "74 MB", w: 230, h: 40, c: 4}
+  - {id: l2, x: 170, y: 155, t: "PHP 8.4", sub: "60 MB", w: 230, h: 40, c: 3}
+  - {id: l3, x: 170, y: 110, t: "Apache", sub: "20 MB", w: 230, h: 40, c: 2}
+  - {id: l4, x: 170, y: 65, t: "Tu web", sub: "2 MB", w: 230, h: 40, c: 1}
+  - {id: t1, x: 170, y: 22, t: "imagen mitienda:1.0", forma: texto, w: 200, h: 20}
+  - {id: m1, x: 470, y: 200, t: "debian:bookworm-slim", sub: "ya descargada", w: 230, h: 40, c: 4}
+  - {id: m2, x: 470, y: 155, t: "PHP 8.4", sub: "ya descargada", w: 230, h: 40, c: 3}
+  - {id: m3, x: 470, y: 110, t: "Otra app", sub: "5 MB", w: 230, h: 40, c: 5}
+  - {id: t2, x: 470, y: 65, t: "imagen otraapp:1.0", forma: texto, w: 200, h: 20}
+  - {id: hub, x: 600, y: 22, t: "Docker Hub", forma: etiqueta, c: 3}
+pasos:
+  - texto: "Una imagen es una **pila de capas de solo lectura**. Cada instrucción del Dockerfile añade una."
+    mostrar: [l1, l2, l3, l4, t1]
+  - texto: "Descargas otra imagen que parte de la **misma base** y del **mismo PHP**."
+    mostrar: [t2, hub]
+  - texto: "Docker ve que esas capas ya las tiene (mismo identificador) y **no las vuelve a descargar ni a guardar**."
+    mostrar: [m1, m2]
+    resaltar: [m1, m2, l1, l2]
+  - texto: "Solo baja la capa nueva: **5 MB en lugar de 140**. Por eso actualizar tu código es rápido: solo cambia la capa de arriba."
+    mostrar: [m3]
+    resaltar: [m3]
+    viaje: [{de: hub, a: m3, t: "5 MB", c: 3}]
+{{< /animacion >}}
+
 ---
 
 ## 4. Inspeccionar una imagen

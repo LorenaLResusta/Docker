@@ -82,6 +82,29 @@ docker: Error response from daemon: ... Bind for 0.0.0.0:8080 failed: port is al
 | `-p 127.0.0.1:8080:80` | Solo desde el propio equipo (más seguro para paneles de administración) |
 | `-p 80` | Un puerto del equipo elegido al azar (míralo con `docker port`) |
 
+{{< animacion titulo="docker run -p 8080:80: la petición entra por el puerto del anfitrión" alto="220" >}}
+nodos:
+  - {id: nav, x: 80, y: 110, t: "Navegador", sub: "localhost:8080", forma: pc, w: 130, h: 62, c: 4}
+  - {id: host, x: 330, y: 110, t: "", w: 240, h: 180, c: 3}
+  - {id: ht, x: 330, y: 36, t: "Tu ordenador (anfitrión)", forma: texto, w: 220, h: 20}
+  - {id: p8080, x: 225, y: 110, t: "8080", forma: etiqueta, c: 2}
+  - {id: ctr, x: 370, y: 115, t: "nginx", sub: "escucha en el 80", w: 120, h: 80, c: 1}
+  - {id: p80, x: 310, y: 115, t: "80", forma: etiqueta, c: 1}
+  - {id: otro, x: 560, y: 110, t: "Otro equipo", sub: "IP-anfitrión:8080", forma: pc, w: 130, h: 62, c: 4}
+pasos:
+  - texto: "El contenedor `nginx` escucha en **su** puerto 80, dentro de su red aislada. Desde fuera, nadie llega."
+    mostrar: [host, ht, ctr, p80]
+  - texto: "`-p 8080:80` abre el **8080 del anfitrión** y lo conecta con el **80 del contenedor** (`anfitrión:contenedor`)."
+    mostrar: [p8080]
+    resaltar: [p8080, p80]
+  - texto: "Abres `http://localhost:8080`: la petición entra por el 8080 y Docker la reenvía al 80 del contenedor."
+    mostrar: [nav]
+    viaje: [{de: nav, a: p8080, t: "GET /", c: 3, dur: 800}, {de: p8080, a: ctr, t: "GET /", c: 3, dur: 700, tras: 750}]
+  - texto: "La respuesta vuelve por el mismo camino. Otros equipos de la red también pueden entrar por `IP-anfitrión:8080`. Para limitarlo al propio equipo: `-p 127.0.0.1:8080:80`."
+    mostrar: [otro]
+    viaje: [{de: ctr, a: nav, t: "200 OK", c: 2}]
+{{< /animacion >}}
+
 ---
 
 ## 3. Variables de entorno: configurar sin cambiar la imagen

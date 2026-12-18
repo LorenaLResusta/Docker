@@ -83,6 +83,26 @@ docker run --rm --network red-foguera alpine:3.22 sh -c 'getent hosts servidor; 
 > [!IMPORTANT]
 > Esta es la forma en que la web se conecta a su base de datos: en la configuración de WordPress pones `DB_HOST=db`, y `db` es **el nombre del contenedor** de MariaDB en la misma red. Docker Compose (unidad 7) crea esta red automáticamente.
 
+{{< animacion titulo="En una red propia, los contenedores se llaman por su nombre" alto="230" >}}
+nodos:
+  - {id: red, x: 320, y: 125, t: "", w: 520, h: 170, c: 3}
+  - {id: rt, x: 320, y: 55, t: "red mitienda-net", forma: texto, w: 200, h: 20}
+  - {id: web, x: 160, y: 140, t: "web", sub: "172.20.0.2", w: 120, h: 56, c: 1}
+  - {id: dns, x: 320, y: 140, t: "DNS de Docker", sub: "127.0.0.11", w: 130, h: 50, c: 5}
+  - {id: bd, x: 480, y: 140, t: "bd", sub: "172.20.0.3", w: 120, h: 56, c: 2}
+pasos:
+  - texto: "`docker network create mitienda-net` y arrancas `web` y `bd` con `--network mitienda-net`."
+    mostrar: [red, rt, web, bd]
+  - texto: "El código de la web se conecta a `bd:3306`. No hace falta saber la IP: pregunta al **DNS interno** de Docker."
+    mostrar: [dns]
+    viaje: [{de: web, a: dns, t: "¿bd?", c: 1}]
+  - texto: "El DNS responde con la IP actual del contenedor `bd`."
+    viaje: [{de: dns, a: web, t: "172.20.0.3", c: 5}]
+  - texto: "Y la web conecta directamente. Si `bd` se recrea con otra IP, **el nombre sigue funcionando**. En la red `bridge` por defecto esto no pasa."
+    resaltar: [bd]
+    viaje: [{de: web, a: bd, t: "SQL", c: 3}]
+{{< /animacion >}}
+
 ---
 
 ## 4. Publicar puertos o no

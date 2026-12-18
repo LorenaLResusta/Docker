@@ -71,6 +71,36 @@ flowchart TB
 > [!NOTE]
 > No compiten: lo habitual es tener **máquinas virtuales con Docker dentro**. Es justo lo que harás en este curso con `docker-lab`.
 
+{{< animacion titulo="Máquina virtual frente a contenedor" alto="250" >}}
+nodos:
+  - {id: hw1, x: 165, y: 225, t: "Hardware", w: 290, h: 30, c: 4}
+  - {id: hv, x: 165, y: 187, t: "Hipervisor", w: 290, h: 30, c: 4}
+  - {id: so1, x: 90, y: 140, t: "SO invitado", sub: "1-2 GB", w: 140, h: 44, c: 6}
+  - {id: so2, x: 240, y: 140, t: "SO invitado", sub: "1-2 GB", w: 140, h: 44, c: 6}
+  - {id: a1, x: 90, y: 88, t: "App A", w: 140, h: 40, c: 1}
+  - {id: a2, x: 240, y: 88, t: "App B", w: 140, h: 40, c: 1}
+  - {id: t1, x: 165, y: 30, t: "Máquinas virtuales", forma: texto, w: 200, h: 22}
+  - {id: hw2, x: 475, y: 225, t: "Hardware", w: 290, h: 30, c: 4}
+  - {id: so3, x: 475, y: 187, t: "Linux del anfitrión (un solo núcleo)", w: 290, h: 30, c: 6}
+  - {id: dk, x: 475, y: 149, t: "Docker", w: 290, h: 30, c: 3}
+  - {id: b1, x: 380, y: 100, t: "App A", sub: "+ librerías", w: 90, h: 46, c: 1}
+  - {id: b2, x: 475, y: 100, t: "App B", sub: "+ librerías", w: 90, h: 46, c: 1}
+  - {id: b3, x: 570, y: 100, t: "App C", sub: "+ librerías", w: 90, h: 46, c: 1}
+  - {id: t2, x: 475, y: 30, t: "Contenedores", forma: texto, w: 200, h: 22}
+pasos:
+  - texto: "Con **máquinas virtuales**, el hipervisor simula ordenadores completos sobre el hardware."
+    mostrar: [hw1, hv, t1]
+  - texto: "Cada máquina virtual arranca **su propio sistema operativo**: gigas de disco y RAM, y un minuto de arranque."
+    mostrar: [so1, so2, a1, a2]
+    resaltar: [so1, so2]
+  - texto: "Con **contenedores**, todos comparten **el núcleo del anfitrión**. Docker solo aísla procesos."
+    mostrar: [hw2, so3, dk, t2]
+    resaltar: [so3]
+  - texto: "Cada contenedor lleva solo la aplicación y sus librerías: **megas** y arranque **en segundos**. En el mismo equipo caben muchos más."
+    mostrar: [b1, b2, b3]
+    resaltar: [b1, b2, b3]
+{{< /animacion >}}
+
 ---
 
 ## 3. Imagen y contenedor: la diferencia que hay que tener clara
