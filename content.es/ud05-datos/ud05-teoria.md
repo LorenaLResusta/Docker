@@ -116,6 +116,9 @@ pasos:
     viaje: [{de: vol, a: c2, t: "tus tablas", c: 3}]
 {{< /animacion >}}
 
+> [!TIP]
+> **Haz la prueba del borrado el primer día**, cuando aún no hay nada que perder. Guarda un dato, borra el contenedor, créalo de nuevo y busca el dato. Si no está, el volumen está mal montado.
+
 ---
 
 ## 4. Montajes de carpetas
@@ -242,3 +245,6 @@ flowchart LR
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD04 · 5. Almacenamiento en Docker](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-teoria/#5-almacenamiento-en-docker) y, para las copias, [Mantenimiento · UD04 · 2.1 Copia lógica frente a copia de volumen](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud04-backup-actualizaciones/ud04-teoria/#21-copia-lógica-frente-a-copia-de-volumen).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-datos/ud05-juego/): quiz, parejas y caza de errores.

@@ -1,0 +1,47 @@
+quiz:
+- q: "Una web funciona en tu portátil y falla en el servidor porque allí hay otra versión de PHP. ¿Cómo lo evita Docker?"
+  o: ["La imagen lleva la aplicación con todo lo que necesita", "Actualiza el PHP del servidor", "Copia tu disco entero", "Cambia el código"]
+  e: "El servidor solo necesita tener Docker."
+  ref: "1-el-problema-en-mi-ordenador-funciona"
+- q: "¿Qué comparten los contenedores con el equipo donde se ejecutan?"
+  o: ["El núcleo del sistema", "Los procesos", "El nombre de equipo", "Nada"]
+  e: "La máquina virtual lleva el suyo propio; el contenedor, no."
+  ref: "2-máquina-virtual-frente-a-contenedor"
+- q: "Necesitas ejecutar Windows sobre un servidor Linux. ¿Qué usas?"
+  o: ["Una máquina virtual", "Un contenedor Linux", "Una imagen de Alpine", "Un registro"]
+  e: "Un contenedor usa el núcleo del equipo, así que no puede traer otro sistema."
+  ref: "2-máquina-virtual-frente-a-contenedor"
+- q: "Tienes una imagen `nginx`. ¿Cuántos contenedores puedes crear con ella?"
+  o: ["Los que quieras", "Uno", "Uno por puerto", "Dos"]
+  e: "La imagen es la receta y cada contenedor, un plato."
+  ref: "3-imagen-y-contenedor-la-diferencia-que-hay-que-tener-clara"
+- q: "¿Qué hace el cliente `docker` cuando escribes una orden?"
+  o: ["Envía la petición a Docker Engine", "Crea él mismo el contenedor", "Modifica el núcleo", "Publica la imagen"]
+  e: "Quien descarga imágenes y arranca contenedores es el servicio."
+  ref: "4-las-piezas-de-docker"
+- q: "¿Qué limitan los cgroups?"
+  o: ["La CPU y la memoria que puede usar un contenedor", "Los ficheros que ve", "El número de imágenes", "Las descargas"]
+  e: "De lo que ve se encargan los namespaces."
+  ref: "4-las-piezas-de-docker"
+- q: "Sale `Cannot connect to the Docker daemon`. ¿Qué compruebas?"
+  o: ["Que el servicio Docker está en marcha", "Que la imagen existe", "Que el puerto está libre", "Que hay disco"]
+  e: "Se arranca con `sudo systemctl start docker`."
+  ref: "6-errores-típicos"
+parejas:
+- ["Imagen", "Plantilla de solo lectura"]
+- ["Contenedor", "Copia en marcha y temporal"]
+- ["Docker Hub", "Registro público por defecto"]
+- ["Namespaces", "Cada contenedor ve solo lo suyo"]
+- ["`dockerd`", "Servicio que hace el trabajo"]
+- ["Digest", "Huella única de una imagen"]
+caza:
+  titulo: "Apuntes sobre qué es Docker, con tres errores"
+  lineas:
+  - ["1. Una imagen lleva la aplicación y sus bibliotecas."]
+  - ["2. Un contenedor lleva dentro un sistema operativo completo con su núcleo.", "Eso es una máquina virtual. El contenedor comparte el núcleo del equipo."]
+  - ["3. Un contenedor arranca en segundos."]
+  - ["4. Al escribir en un contenedor, se modifica su imagen.", "La imagen no cambia nunca. Los cambios quedan en el contenedor y se pierden con él."]
+  - ["5. Docker busca primero la imagen en tu equipo."]
+  - ["6. Si no está, la descarga de un registro."]
+  - ["7. Con Docker ya no se usan máquinas virtuales.", "No compiten: lo habitual es tener máquinas virtuales con Docker dentro."]
+  - ["8. --rm borra el contenedor al terminar."]

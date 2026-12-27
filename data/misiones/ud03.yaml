@@ -1,0 +1,48 @@
+quiz:
+- q: "Escribes `docker pull nginx`. ¿Qué etiqueta se descarga?"
+  o: ["`latest`", "`alpine`", "La más pequeña", "Todas"]
+  e: "Si no indicas etiqueta, Docker usa `latest`."
+  ref: "1-el-nombre-completo-de-una-imagen"
+- q: "¿Qué etiqueta de MariaDB elegirías para la web de la foguera?"
+  o: ["`11.8`", "`latest`", "Ninguna", "La más antigua"]
+  e: "Recibe correcciones, pero no cambios grandes."
+  ref: "1-el-nombre-completo-de-una-imagen"
+- q: "¿Qué indica la marca «Docker Official Image»?"
+  o: ["Que Docker y los autores del programa la mantienen y revisan", "Que es la más descargada", "Que es de pago", "Que no puede tener fallos"]
+  e: "Reduce el riesgo, pero también hay que actualizarla."
+  ref: "2-registros-y-docker-hub"
+- q: "Al descargar una imagen ves `Already exists`. ¿Qué significa?"
+  o: ["Ya tenías esa capa y no se vuelve a bajar", "La descarga ha fallado", "El contenedor ya existe", "El puerto está ocupado"]
+  e: "Las capas se comparten entre imágenes."
+  ref: "3-las-capas-por-qué-docker-es-rápido"
+- q: "¿Qué te dice `User` vacío en `docker image inspect`?"
+  o: ["Que arranca como root", "Que no arranca", "Que no tiene contraseña", "Que no es oficial"]
+  e: "Es un dato importante para la seguridad."
+  ref: "4-inspeccionar-una-imagen"
+- q: "Un programa de Python falla en `alpine` y va bien en `slim`. ¿Cuál puede ser la causa?"
+  o: ["Alpine usa otra biblioteca de C", "Alpine no admite Python", "`slim` es más nueva", "Falta memoria"]
+  e: "Usa musl en lugar de la habitual de Debian."
+  ref: "5-elegir-variante-tamaño-frente-a-comodidad"
+- q: "¿Qué haces antes de limpiar el disco?"
+  o: ["Mirar con `docker system df`", "Ejecutar `prune` con `--volumes`", "Borrar `/var/lib/docker`", "Reiniciar"]
+  e: "Primero se mira y después se borra."
+  ref: "6-limpiar-el-disco"
+parejas:
+- ["`library/`", "Donde están las imágenes oficiales"]
+- ["`ghcr.io`", "Registro de GitHub"]
+- ["Capa", "Cambios de ficheros sobre la de abajo"]
+- ["`docker history`", "Muestra los pasos de una imagen"]
+- ["`docker image prune`", "Borra imágenes sin nombre"]
+- ["`slim`", "Debian recortado"]
+caza:
+  titulo: "Normas del aula sobre imágenes, con tres errores"
+  lineas:
+  - ["1. Fijamos la versión: mariadb:11.8."]
+  - ["2. En el servidor usamos latest para tener siempre lo mejor.", "latest cambia sin avisar y puede traer cambios incompatibles."]
+  - ["3. Preferimos imágenes oficiales o de editores verificados."]
+  - ["4. Miramos la fecha de creación de la imagen."]
+  - ["5. Si nadie sabe quién publica una imagen, la probamos en el servidor.", "Es software desconocido: puede llevar un minero o una puerta trasera."]
+  - ["6. Para empezar, slim es un buen término medio."]
+  - ["7. Antes de limpiar, docker system df."]
+  - ["8. Una vez al mes, docker system prune -a --volumes en el servidor.", "Puede borrar los datos de un servicio que solo está parado."]
+  - ["9. Si Docker Hub limita las descargas, iniciamos sesión."]

@@ -265,6 +265,9 @@ flowchart LR
 | `137` | Matado (`KILL`): falta de memoria o `docker kill` |
 | `143` | Terminado con `TERM`: un `docker stop` normal |
 
+> [!TIP]
+> **Lee la última línea y también la primera.** El error que se ve al final muchas veces es consecuencia de otro que salió antes. Busca el primero de los registros.
+
 ---
 
 ## 9. Lista de comprobación final
@@ -314,3 +317,6 @@ flowchart LR
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD05 · 3. Endurecimiento de contenedores](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#3-endurecimiento-de-contenedores) y [7. Gestión de secretos](https://lorenalresusta.github.io/Despliegue-Contenedores/ud05-seguridad-monitorizacion/ud05-teoria/#7-gestión-de-secretos); para las actualizaciones, [Mantenimiento · UD04 · 8. Actualizar sin perder datos](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud04-backup-actualizaciones/ud04-teoria/#8-actualizar-sin-perder-datos).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud08-buenas-practicas/ud08-juego/): quiz, parejas y caza de errores.

@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Qué datos deben ir fuera del contenedor?"
+  o: ["Los que tienen que sobrevivir cuando lo borres", "Los programas", "Ninguno", "Las bibliotecas"]
+  e: "Los contenedores son de usar y tirar; los datos, no."
+  ref: "1-el-problema"
+- q: "¿Dónde guarda los datos un `tmpfs`?"
+  o: ["En la memoria", "En un volumen", "En la imagen", "En Docker Hub"]
+  e: "Desaparecen al parar el contenedor."
+  ref: "2-tres-formas-de-guardar-datos"
+- q: "¿Qué crea Docker si la imagen declara un volumen y tú no le pones nombre?"
+  o: ["Un volumen anónimo", "Un error", "Una carpeta en tu casa", "Nada"]
+  e: "Los datos siguen ahí, pero cuesta encontrarlos."
+  ref: "3-volúmenes"
+- q: "Montas tu carpeta `web` y editas `index.html` desde tu equipo. ¿Cuándo lo ve nginx?"
+  o: ["Al instante", "Al reconstruir la imagen", "Al reiniciar el equipo", "Nunca"]
+  e: "Los dos lados ven la misma carpeta."
+  ref: "4-montajes-de-carpetas"
+- q: "Los ficheros que crea el contenedor en tu carpeta no se dejan editar. ¿Por qué?"
+  o: ["Pertenecen al número de usuario del contenedor, a menudo root", "Están cifrados", "El disco está lleno", "Son de solo lectura siempre"]
+  e: "Los números de usuario se comparten con el equipo."
+  ref: "4-montajes-de-carpetas"
+- q: "¿Dónde guardarías las fotos que suben los usuarios de una web?"
+  o: ["En un volumen", "En la imagen", "En un `tmpfs`", "En el Dockerfile"]
+  e: "Son datos, no código."
+  ref: "5-volumen-o-carpeta"
+- q: "`docker volume rm` dice `volume is in use`. ¿Qué haces?"
+  o: ["Borrar antes el contenedor que lo usa", "Reiniciar Docker", "Formatear", "Borrar la imagen"]
+  e: "Cuenta también un contenedor parado."
+  ref: "7-errores-típicos"
+parejas:
+- ["Volumen", "Zona de datos que gestiona Docker"]
+- ["Montaje de carpeta", "Ve tu carpeta dentro del contenedor"]
+- ["`:ro`", "Solo lectura"]
+- ["`$PWD`", "La carpeta actual, como ruta absoluta"]
+- ["`docker volume ls`", "Lista los volúmenes"]
+- ["`mariadb-dump`", "Copia lógica de una base de datos"]
+caza:
+  titulo: "Guion para guardar y copiar datos, con tres errores"
+  lineas:
+  - ["# Base de datos con volumen"]
+  - ["docker volume create bd-foguera"]
+  - ["docker run -d --name bd -e MARIADB_ROOT_PASSWORD=x -v bd-foguera:/datos mariadb:11.8", "MariaDB guarda en /var/lib/mysql. Con otra ruta, este volumen queda vacío."]
+  - ["# Web con mi carpeta"]
+  - ["docker run -d -p 8081:80 -v web:/usr/share/nginx/html:ro nginx:alpine", "Sin ruta absoluta, web es el nombre de un volumen. Debe ser \"$PWD/web\"."]
+  - ["# Copia de seguridad"]
+  - ["docker stop bd"]
+  - ["docker run --rm -v bd-foguera:/dades:ro -v ~/copies:/copia alpine:3.22 tar czf /copia/bd.tgz -C /dades ."]
+  - ["docker start bd"]
+  - ["# Actualizar MariaDB"]
+  - ["docker rm -f bd"]
+  - ["docker volume rm bd-foguera", "Borra los datos. Se crea un contenedor nuevo con el mismo volumen."]

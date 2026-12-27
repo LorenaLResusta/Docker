@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué instrucción va primero en un Dockerfile normal?"
+  o: ["`FROM`", "`RUN`", "`CMD`", "`EXPOSE`"]
+  e: "Indica la imagen de partida."
+  ref: "2-las-instrucciones-que-más-usarás"
+- q: "¿Qué es el punto final de `docker build -t hola:1.0 .`?"
+  o: ["El contexto: la carpeta de la que puede copiar `COPY`", "El fin de la orden", "La versión", "La carpeta de destino"]
+  e: "Si construyes desde otra carpeta, `COPY` no encontrará tus ficheros."
+  ref: "1-qué-es-un-dockerfile"
+- q: "¿Qué consigue `EXPOSE 8000`?"
+  o: ["Documentar el puerto en el que escucha", "Publicarlo en el equipo", "Abrir el cortafuegos", "Cambiar el puerto de la aplicación"]
+  e: "Para que entre tráfico de fuera sigue haciendo falta `-p`."
+  ref: "2-las-instrucciones-que-más-usarás"
+- q: "Una imagen tiene `ENTRYPOINT [\"python\", \"app.py\"]`. ¿Qué hace `docker run img sh`?"
+  o: ["Ejecuta `python app.py sh`", "Abre una terminal", "Da error siempre", "Ejecuta solo `sh`"]
+  e: "Lo que añades pasa a ser un argumento."
+  ref: "2-las-instrucciones-que-más-usarás"
+- q: "¿Qué copias primero para aprovechar la caché?"
+  o: ["El fichero de dependencias", "Todo el código", "El README", "La carpeta `.git`"]
+  e: "Lo que menos cambia va arriba."
+  ref: "3-la-caché-de-capas-construir-rápido"
+- q: "¿Por qué van `apt-get update` y `apt-get install` en el mismo `RUN`?"
+  o: ["La caché podría reutilizar un `update` viejo", "Porque Docker solo admite un `RUN`", "Para que se vea mejor", "Para ejecutarlos como root"]
+  e: "Además permite borrar las listas en la misma capa."
+  ref: "4-imágenes-de-verdad-una-aplicación-php"
+- q: "¿Qué hay dentro de la imagen `scratch`?"
+  o: ["Nada", "Debian mínimo", "Solo una terminal", "Python"]
+  e: "Por eso solo sirve para programas que no necesitan nada más."
+  ref: "5-construcción-en-varias-etapas-multi-stage"
+parejas:
+- ["`RUN`", "Se ejecuta al construir"]
+- ["`CMD`", "Orden por defecto al arrancar"]
+- ["`ARG`", "Variable que solo existe al construir"]
+- ["`WORKDIR`", "Carpeta de trabajo"]
+- ["`COPY --from`", "Trae ficheros de otra etapa"]
+- ["`docker push`", "Sube la imagen a un registro"]
+caza:
+  titulo: "Dockerfile de una aplicación en Python, con tres errores"
+  lineas:
+  - ["FROM python:3.13-slim"]
+  - ["WORKDIR /app"]
+  - ["COPY . .", "Antes de instalar solo se copia requirements.txt. Así, cambiar el código no reinstala todo."]
+  - ["RUN pip install --no-cache-dir -r requirements.txt"]
+  - ["ENV MISSATGE=\"Bon dia\""]
+  - ["ENV DB_PASSWORD=secreto", "Queda grabada en la imagen y se ve con docker history."]
+  - ["EXPOSE 8000"]
+  - ["USER nobody"]
+  - ["CMD python app.py", "En formato texto no recibe bien la señal de parada. Mejor CMD [\"python\", \"app.py\"]."]
