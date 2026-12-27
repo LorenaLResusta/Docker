@@ -173,6 +173,9 @@ Todas se ejecutan **en la carpeta del `compose.yaml`**. El nombre de la carpeta 
 > [!CAUTION]
 > `docker compose down -v` borra la base de datos. Para «empezar de cero» en pruebas está bien; en la web real de la foguera, es perder todo el contenido.
 
+> [!WARNING]
+> **Error típico:** probar los cambios con `restart`. Reinicia el mismo contenedor, así que no lee lo nuevo del `compose.yaml`. Usa otra vez `docker compose up -d`.
+
 ---
 
 ## 5. Sacar las contraseñas del fichero: `.env`
@@ -403,3 +406,6 @@ Visita número 4 a la web de la foguera (servidor b775923e84a4)
 
 > [!NOTE]
 > **En las asignaturas.** IAW usa Compose para [WordPress (práctica 4.2)](https://lorenalresusta.github.io/IAW/ud04-implantacion-cms/ud04-practicas/#práctica-42--wordpress-con-docker-compose-y-wp-cli) y [Nextcloud (práctica 7.1)](https://lorenalresusta.github.io/IAW/ud07-ofimatica-web/ud07-practicas/#práctica-71--nextcloud-tras-el-proxy). En el curso de especialización, [Despliegue · UD02 · 6. Docker Compose](https://lorenalresusta.github.io/Despliegue-Contenedores/ud02-motores-contenedores/ud02-teoria/#6-docker-compose) y la práctica [2.8 MiTienda con Docker Compose](https://lorenalresusta.github.io/Despliegue-Contenedores/ud02-motores-contenedores/ud02-practicas/#práctica-28--mitienda-con-docker-compose).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07-compose/ud07-juego/): quiz, parejas y caza de errores.

@@ -200,6 +200,9 @@ pasos:
     resaltar: [s4]
 {{< /animacion >}}
 
+> [!TIP]
+> **Construye dos veces seguidas.** La segunda debería salir casi toda en `CACHED`. Después cambia una coma del código y repite: verás desde qué línea se rehace todo.
+
 ---
 
 ## 4. Imágenes de verdad: una aplicación PHP
@@ -333,3 +336,6 @@ docker run -d -p 8000:8000 TU_USUARIO/hola:1.0
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD02 · 5. Construir imágenes](https://lorenalresusta.github.io/Despliegue-Contenedores/ud02-motores-contenedores/ud02-teoria/#5-construir-imágenes-dockerfile) y la práctica [2.4 Mi primer Dockerfile](https://lorenalresusta.github.io/Despliegue-Contenedores/ud02-motores-contenedores/ud02-practicas/#práctica-24--mi-primer-dockerfile) parten de aquí.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-dockerfile/ud04-juego/): quiz, parejas y caza de errores.

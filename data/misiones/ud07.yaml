@@ -1,0 +1,58 @@
+quiz:
+- q: "¿Cuál es la ventaja de Compose frente a varias órdenes `docker run`?"
+  o: ["Todo queda escrito en un fichero que puedes repetir y guardar en Git", "Va más rápido", "No necesita imágenes", "Evita las redes"]
+  e: "Se levanta con `docker compose up -d`."
+  ref: "1-de-diez-órdenes-a-un-fichero"
+- q: "¿Qué crea Compose aunque no lo pidas?"
+  o: ["Una red para el proyecto", "Un volumen por servicio", "Un usuario", "Una copia de seguridad"]
+  e: "Por eso los servicios se encuentran por su nombre."
+  ref: "2-tu-primer-composeyaml-wordpress-y-mariadb"
+- q: "¿Con qué se hace la sangría en YAML?"
+  o: ["Con espacios", "Con tabuladores", "Con puntos", "Con llaves"]
+  e: "Un tabulador da error."
+  ref: "3-leer-yaml-sin-miedo"
+- q: "¿Qué orden valida el fichero antes de levantarlo?"
+  o: ["`docker compose config`", "`docker compose ps`", "`docker compose pull`", "`docker compose down`"]
+  e: "Además lo enseña tal como lo entiende Compose."
+  ref: "3-leer-yaml-sin-miedo"
+- q: "¿Qué pasa si falta la variable en `${DB_PASSWORD:?Falta}`?"
+  o: ["Compose se para con ese mensaje", "Se queda vacía", "Usa «Falta» como valor", "Pide la contraseña"]
+  e: "Mejor un error claro que una contraseña vacía."
+  ref: "5-sacar-las-contraseñas-del-fichero-env"
+- q: "Cambias la contraseña en `.env` y MariaDB sigue con la antigua. ¿Por qué?"
+  o: ["Esas variables solo se usan al crear la base de datos", "Compose no lee `.env`", "Falta reiniciar el equipo", "El volumen es de solo lectura"]
+  e: "Se cambia con SQL, o empezando de cero si son datos de prueba."
+  ref: "9-errores-típicos"
+- q: "¿Qué hace `profiles` en un servicio?"
+  o: ["Lo arranca solo si se pide", "Le da más memoria", "Lo publica", "Crea usuarios"]
+  e: "Va bien para herramientas como Adminer."
+  ref: "8-más-opciones-útiles"
+parejas:
+- ["`depends_on`", "Orden de arranque entre servicios"]
+- ["`healthcheck`", "Prueba de que el servicio responde"]
+- ["`build`", "Construye la imagen desde tu Dockerfile"]
+- ["`docker compose logs -f`", "Sigue los registros"]
+- ["`docker compose down -v`", "Borra también los volúmenes"]
+- ["`${VAR:-valor}`", "Usa un valor si la variable no existe"]
+caza:
+  titulo: "Fichero compose.yaml de WordPress, con tres errores"
+  lineas:
+  - ["services:"]
+  - ["  db:"]
+  - ["    image: mariadb:11.8"]
+  - ["    environment:"]
+  - ["      MARIADB_DATABASE: wordpress"]
+  - ["      MARIADB_USER: wp"]
+  - ["      MARIADB_PASSWORD: secreto123", "Este fichero se sube a Git. Mejor ${DB_PASSWORD} con un .env ignorado."]
+  - ["      MARIADB_RANDOM_ROOT_PASSWORD: \"1\""]
+  - ["    healthcheck:"]
+  - ["      test: [\"CMD\", \"healthcheck.sh\", \"--connect\"]"]
+  - ["  web:"]
+  - ["    image: wordpress:latest", "Fija la versión, por ejemplo wordpress:6-php8.4-apache."]
+  - ["    depends_on:"]
+  - ["      db:"]
+  - ["        condition: service_healthy"]
+  - ["    environment:"]
+  - ["      WORDPRESS_DB_HOST: localhost", "localhost es el propio contenedor web. La base de datos se llama db."]
+  - ["    ports:"]
+  - ["      - \"8080:80\""]

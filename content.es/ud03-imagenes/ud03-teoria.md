@@ -63,6 +63,9 @@ El mismo identificador (`7fc0fb4af7bf`): `alpine` y `1.31-alpine` apuntan hoy a 
 > [!IMPORTANT]
 > **Nunca uses `latest` en algo que importe.** Si el `compose.yaml` de la web de la foguera dice `mariadb:latest`, el día que salga una versión mayor tu base de datos se actualizará sola al recrear el contenedor, quizá con cambios incompatibles. Fija la versión: `mariadb:11.8`.
 
+> [!TIP]
+> **Hazte la pregunta del año que viene.** Si dentro de un año vuelves a ejecutar esta orden, ¿tendrás lo mismo? Si la etiqueta es `latest`, no lo sabes.
+
 ---
 
 ## 2. Registros y Docker Hub
@@ -274,3 +277,6 @@ Build Cache     21        0         505.7MB   423.3MB
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD02 · 4. Imágenes, etiquetas y registros](https://lorenalresusta.github.io/Despliegue-Contenedores/ud02-motores-contenedores/ud02-teoria/#4-imágenes-etiquetas-y-registros) amplía los registros, incluido un registro privado con TLS y autenticación (práctica 2.6).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-imagenes/ud03-juego/): quiz, parejas y caza de errores.

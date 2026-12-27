@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Dónde se escriben las opciones de `docker run`?"
+  o: ["Antes del nombre de la imagen", "Después de la imagen", "Da igual", "En un fichero aparte"]
+  e: "Lo que va después de la imagen es la orden que se ejecuta dentro."
+  ref: "1-anatomía-de-docker-run"
+- q: "Dos contenedores escuchan en su puerto 80. ¿Pueden funcionar a la vez?"
+  o: ["Sí, si publicas un puerto distinto del equipo para cada uno", "No, chocan", "Solo si usan la misma imagen", "Solo con `--rm`"]
+  e: "Cada contenedor tiene su propia red."
+  ref: "2-puertos-la-puerta-de-entrada"
+- q: "Un panel de administración solo debe verse desde el propio servidor. ¿Cómo lo publicas?"
+  o: ["`-p 127.0.0.1:8080:80`", "`-p 8080:80`", "`-p 80`", "`-p 0.0.0.0:8080:80`"]
+  e: "Así solo escucha en la interfaz local."
+  ref: "2-puertos-la-puerta-de-entrada"
+- q: "¿Dónde miras qué variables admite una imagen oficial?"
+  o: ["En su página de Docker Hub", "En `docker ps`", "En `docker stats`", "Hay que adivinarlas"]
+  e: "No se adivinan: se leen."
+  ref: "3-variables-de-entorno-configurar-sin-cambiar-la-imagen"
+- q: "`docker ps` no muestra un contenedor que creaste ayer. ¿Cómo lo buscas?"
+  o: ["`docker ps -a`", "`docker top`", "`docker port`", "`docker pull`"]
+  e: "Sin `-a` solo salen los que están en marcha."
+  ref: "4-ver-qué-está-pasando"
+- q: "`docker exec -it web bash` falla en una imagen Alpine. ¿Qué pruebas?"
+  o: ["`sh` en lugar de `bash`", "Reiniciar el equipo", "Cambiar el puerto", "Quitar `-it`"]
+  e: "Las imágenes mínimas no suelen traer `bash`."
+  ref: "7-errores-típicos"
+- q: "¿Cuándo se para un contenedor por sí solo?"
+  o: ["Cuando termina su proceso principal", "A la hora", "Cuando cierras la terminal, aunque uses `-d`", "Cuando nadie visita la web"]
+  e: "El contenedor vive lo que vive ese proceso."
+  ref: "6-el-ciclo-de-vida"
+parejas:
+- ["`-d`", "En segundo plano"]
+- ["`-e`", "Da valor a una variable de entorno"]
+- ["`docker logs`", "Lo que ha escrito la aplicación"]
+- ["`docker exec`", "Ejecuta una orden en un contenedor en marcha"]
+- ["`docker inspect`", "Todos los detalles: IP, variables, montajes"]
+- ["`Exited (0)`", "El programa terminó bien"]
+caza:
+  titulo: "Órdenes para poner en marcha una web, con tres errores"
+  lineas:
+  - ["# La web, visible en el puerto 8080 del equipo"]
+  - ["docker run -d --name web -p 80:8080 nginx:alpine", "Están al revés. Primero va el puerto del equipo: -p 8080:80."]
+  - ["docker ps"]
+  - ["curl -I http://localhost:8080"]
+  - ["# La base de datos"]
+  - ["docker run -d --name bd mariadb:11.8 -e MARIADB_ROOT_PASSWORD=canvia-aco", "Las opciones van antes de la imagen. Ahí detrás, -e se toma como orden para el contenedor."]
+  - ["docker logs bd"]
+  - ["# Cambiar la portada de forma definitiva"]
+  - ["docker exec web sh -c 'echo Hola > /usr/share/nginx/html/index.html'", "Vale para probar, pero se pierde al recrear el contenedor."]
+  - ["# Procesos y consumo"]
+  - ["docker top web"]
+  - ["docker stats --no-stream"]

@@ -105,6 +105,9 @@ pasos:
     viaje: [{de: ctr, a: nav, t: "200 OK", c: 2}]
 {{< /animacion >}}
 
+> [!TIP]
+> **De fuera hacia dentro.** Lee `-p 8080:80` como «entro por el 8080 y llego al 80». El primero es el que escribes en el navegador.
+
 ---
 
 ## 3. Variables de entorno: configurar sin cambiar la imagen
@@ -313,3 +316,6 @@ Para un servicio como la web de la foguera, lo habitual es `--restart unless-sto
 
 > [!NOTE]
 > **En el curso de especialización.** El ciclo de vida y las opciones de `docker run` se repasan en [Despliegue · UD02 · 3. Ciclo de vida de un contenedor](https://lorenalresusta.github.io/Despliegue-Contenedores/ud02-motores-contenedores/ud02-teoria/#3-ciclo-de-vida-de-un-contenedor), junto con otros motores como Podman.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-contenedores/ud02-juego/): quiz, parejas y caza de errores.

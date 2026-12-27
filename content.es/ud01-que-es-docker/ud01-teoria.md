@@ -123,6 +123,9 @@ flowchart LR
 > [!IMPORTANT]
 > Si te quedas con una sola idea de esta unidad: **las imágenes no cambian; los contenedores son temporales**. Todo lo que guardes dentro de un contenedor desaparece cuando lo borras. Por eso existen los volúmenes (unidad 5).
 
+> [!TIP]
+> **Para no confundirlas:** la imagen se construye y se descarga; el contenedor se arranca, se para y se borra. Si el verbo es «arrancar», hablas de un contenedor.
+
 ---
 
 ## 4. Las piezas de Docker
@@ -271,3 +274,6 @@ docker rm -f web
 
 > [!NOTE]
 > **En el curso de especialización.** Los mecanismos de esta unidad (namespaces, cgroups, sistemas de ficheros en capas, OCI) se estudian a fondo en [Despliegue · UD01 Virtualización ligera](https://lorenalresusta.github.io/Despliegue-Contenedores/ud01-virtualizacion-ligera/ud01-teoria/), con la práctica [1.1 Máquina virtual frente a contenedor](https://lorenalresusta.github.io/Despliegue-Contenedores/ud01-virtualizacion-ligera/ud01-practicas/#práctica-11--máquina-virtual-frente-a-contenedor).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-que-es-docker/ud01-juego/): quiz, parejas y caza de errores.

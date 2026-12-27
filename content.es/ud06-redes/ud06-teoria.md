@@ -170,6 +170,9 @@ basedades: no encontrado
 > [!TIP]
 > Si la imagen no trae herramientas de red (muy habitual), no las instales en ella: arranca un contenedor auxiliar **en la misma red** (`--network red-foguera`) con `alpine` o `nicolaka/netshoot` y prueba desde ahí.
 
+> [!TIP]
+> **Pregunta en orden:** ¿están en la misma red?, ¿resuelve el nombre?, ¿responde el puerto? Para en el primer «no»: ahí está el fallo.
+
 ---
 
 ## 7. Errores típicos
@@ -217,3 +220,6 @@ basedades: no encontrado
 
 > [!NOTE]
 > **En el curso de especialización.** [Despliegue · UD04 · 1. Redes en Docker](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-teoria/#1-redes-en-docker) amplía los controladores (*macvlan*, *overlay*) y la práctica [4.1 Redes de Docker y DNS interno](https://lorenalresusta.github.io/Despliegue-Contenedores/ud04-redes-almacenamiento/ud04-practicas/#práctica-41--redes-de-docker-y-dns-interno).
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-redes/ud06-juego/): quiz, parejas y caza de errores.

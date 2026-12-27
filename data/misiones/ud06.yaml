@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué hace la red `none`?"
+  o: ["Deja el contenedor sin red", "Usa la red del equipo", "Es la red por defecto", "Borra las demás"]
+  e: "Solo le queda la interfaz local."
+  ref: "1-cómo-se-conecta-un-contenedor"
+- q: "¿Qué riesgo tiene la red `host`?"
+  o: ["El contenedor usa la red del equipo sin aislamiento", "No tiene Internet", "No admite nginx", "Cambia la IP del equipo"]
+  e: "Se reserva para casos muy concretos."
+  ref: "1-cómo-se-conecta-un-contenedor"
+- q: "¿Qué añade una red creada por ti a la red por defecto?"
+  o: ["Encontrar los contenedores por su nombre", "Más velocidad", "Direcciones públicas", "Copias de seguridad"]
+  e: "Docker hace de servidor DNS."
+  ref: "3-redes-propias-dns-incluido"
+- q: "¿Cuándo hace falta `-p`?"
+  o: ["Cuando debe entrar tráfico desde fuera de Docker", "Siempre", "Entre contenedores de la misma red", "Para salir a Internet"]
+  e: "Dentro de la red se hablan por cualquier puerto."
+  ref: "4-publicar-puertos-o-no"
+- q: "Un contenedor `app` está en las redes `front` y `back`. ¿A quién ve?"
+  o: ["A los de las dos redes", "Solo a los de `front`", "Solo a los de `back`", "A nadie"]
+  e: "Así hace de puente sin mezclar las dos zonas."
+  ref: "5-aislar-con-varias-redes"
+- q: "Tu imagen no trae herramientas de red. ¿Cómo pruebas la conexión?"
+  o: ["Con un contenedor auxiliar en la misma red", "Instalándolas en la imagen", "Publicando todos los puertos", "Reiniciando Docker"]
+  e: "Por ejemplo, `alpine` o `nicolaka/netshoot`."
+  ref: "6-herramientas-para-investigar-la-red"
+- q: "El nombre `db` resuelve, pero la web no conecta al arrancar. ¿Qué es lo más probable?"
+  o: ["La base de datos aún está arrancando", "El DNS está roto", "Falta publicar el 3306", "Son redes distintas"]
+  e: "Se resuelve esperando con un `healthcheck`."
+  ref: "7-errores-típicos"
+parejas:
+- ["`bridge`", "Red por defecto"]
+- ["`docker network create`", "Crea una red propia"]
+- ["`docker network connect`", "Añade un contenedor a otra red"]
+- ["`getent hosts`", "Comprueba si un nombre resuelve"]
+- ["`nc -zv`", "Comprueba si se llega a un puerto"]
+- ["`0.0.0.0`", "Escuchar en todas las interfaces"]
+caza:
+  titulo: "Montaje de una web con su base de datos, con tres errores"
+  lineas:
+  - ["docker network create red-foguera"]
+  - ["docker run -d --name db --network red-foguera -e MARIADB_ROOT_PASSWORD=canvia-aco -p 3306:3306 mariadb:11.8", "No hace falta publicar la base de datos: la web llega a ella por la red."]
+  - ["docker run -d --name web --network red-foguera -p 8080:80 -e WORDPRESS_DB_HOST=172.18.0.2 wordpress:6", "La IP cambia al recrear el contenedor. Se usa el nombre: db."]
+  - ["# ¿Resuelve el nombre?"]
+  - ["docker exec web getent hosts db"]
+  - ["# ¿Llega al puerto?"]
+  - ["docker run --rm alpine:3.22 nc -zv db 3306", "Falta --network red-foguera. En la red por defecto no se encuentra el nombre."]
+  - ["# ¿Qué puertos están publicados?"]
+  - ["docker port web"]

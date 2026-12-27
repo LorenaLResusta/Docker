@@ -1,0 +1,57 @@
+quiz:
+- q: "¿Por qué es peligroso ser root dentro de un contenedor?"
+  o: ["Comparte el núcleo, y un fallo puede dar acceso al equipo", "Va más lento", "Ocupa más", "No deja escribir"]
+  e: "Mínimo privilegio: usa `USER` en tus imágenes."
+  ref: "1-la-idea-de-partida"
+- q: "Con `read_only: true`, nginx falla al escribir en `/var/cache/nginx`. ¿Qué haces?"
+  o: ["Montar esa ruta en `tmpfs`", "Quitar todas las protecciones", "Ejecutarlo como root", "Cambiar de imagen"]
+  e: "Se abre lo mínimo, y solo donde hace falta."
+  ref: "3-solo-lectura-y-sin-capacidades"
+- q: "¿Qué quita `cap_drop: [ALL]`?"
+  o: ["Los privilegios especiales de root", "La red", "Los volúmenes", "Los registros"]
+  e: "Después se añade solo la capacidad que haga falta."
+  ref: "3-solo-lectura-y-sin-capacidades"
+- q: "¿Qué ventaja tiene `MARIADB_PASSWORD_FILE`?"
+  o: ["La contraseña no aparece en `docker inspect`", "Es más corta", "Cambia sola cada día", "No hace falta contraseña"]
+  e: "En la variable solo queda la ruta del fichero."
+  ref: "4-secretos"
+- q: "¿Qué puede pasar con un contenedor sin límite de memoria?"
+  o: ["Que deje sin memoria a los demás", "Que no arranque", "Que se borre solo", "Nada"]
+  e: "Se evita con `--memory` o con `limits` en Compose."
+  ref: "5-límites-de-recursos"
+- q: "Has hecho `docker pull` de una versión corregida. ¿Ya la usa tu contenedor?"
+  o: ["No, hay que recrearlo", "Sí, al instante", "Sí, en una hora", "Solo si es oficial"]
+  e: "Un contenedor sigue con la imagen con la que se creó."
+  ref: "7-mantener-actualizado"
+- q: "Un contenedor acaba con código 127. ¿Qué sospechas?"
+  o: ["Que no encuentra el programa", "Que le falta memoria", "Que terminó bien", "Que lo paraste tú"]
+  e: "Revisa la ruta o el `CMD`."
+  ref: "8-depurar-un-contenedor-que-falla"
+parejas:
+- ["`USER`", "Ejecuta sin ser root"]
+- ["Trivy", "Busca vulnerabilidades en una imagen"]
+- ["137", "Matado, a menudo por falta de memoria"]
+- ["143", "Parada normal con `docker stop`"]
+- ["CVE", "Identificador de un fallo conocido"]
+- ["`no-new-privileges`", "Impide ganar privilegios"]
+caza:
+  titulo: "Servicio «endurecido» en Compose, con tres errores"
+  lineas:
+  - ["services:"]
+  - ["  web:"]
+  - ["    image: foguera-web:1.0"]
+  - ["    user: \"0:0\"", "El 0 es root. Pon un usuario sin privilegios, como \"101:101\"."]
+  - ["    read_only: true"]
+  - ["    tmpfs:"]
+  - ["      - /tmp"]
+  - ["      - /var/cache/nginx"]
+  - ["    cap_drop: [ALL]"]
+  - ["    security_opt:"]
+  - ["      - no-new-privileges:true"]
+  - ["    volumes:"]
+  - ["      - /var/run/docker.sock:/var/run/docker.sock", "Quien controle este contenedor controlaría todo Docker y el equipo."]
+  - ["    ports:"]
+  - ["      - \"8080:8080\""]
+  - ["    environment:"]
+  - ["      DB_PASSWORD: secreto123", "Se sube a Git y se ve con inspect. Mejor un secreto en un fichero."]
+  - ["    restart: unless-stopped"]
