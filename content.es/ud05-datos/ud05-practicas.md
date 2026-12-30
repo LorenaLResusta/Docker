@@ -18,6 +18,8 @@ bookToc: true
 4. Comprueba que las dos filas siguen ahí.
 5. Ahora repite el paso 1 **sin volumen**, borra el contenedor y crea otro: ¿qué pasa?
 
+{{< ilustra id="ud05-p-volumen" alt="Un contenedor con un volumen se borra y se crea otro nuevo con el mismo volumen: los datos siguen ahí." pie="Lo que se borra es el contenedor; el volumen se queda." >}}
+
 {{% details "Solución" %}}
 ```bash
 docker run -d --name bd -e MARIADB_ROOT_PASSWORD=canvia-aco -v bd-foguera:/var/lib/mysql mariadb:11.8

@@ -43,6 +43,8 @@ docker run  -d  --name web  -p 8080:80  -e TZ=Europe/Madrid  nginx:alpine
 > [!IMPORTANT]
 > Las opciones van **antes** del nombre de la imagen. Lo que pongas **después** de la imagen es la orden que se ejecuta dentro: `docker run alpine ls -l` ejecuta `ls -l` en el contenedor.
 
+{{< ilustra id="ud02-docker-run" alt="La orden docker run por partes: menos d, en segundo plano; name, el nombre; menos p 8080:80, el puerto de tu equipo y el del contenedor; y al final la imagen nginx:alpine." pie="El puerto de la izquierda es el de tu equipo; el de la derecha, el del contenedor." >}}
+
 ---
 
 ## 2. Puertos: la puerta de entrada

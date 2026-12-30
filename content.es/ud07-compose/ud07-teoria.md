@@ -111,6 +111,8 @@ web       Up Less than a second    0.0.0.0:8080->80/tcp
 
 Abre `http://docker-lab:8080`: el instalador de WordPress.
 
+{{< ilustra id="ud07-compose" alt="Un fichero compose.yaml con dos servicios, web y db, y un volumen. Al ejecutar docker compose up se crean los dos contenedores, una red que los une y el volumen de la base de datos." pie="Cada parte del fichero se convierte en una pieza." >}}
+
 ### Qué ha hecho Compose por ti
 
 | Lo que hacías a mano (unidad 6) | En Compose |
