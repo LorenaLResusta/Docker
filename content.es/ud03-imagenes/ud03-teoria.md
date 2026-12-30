@@ -36,6 +36,8 @@ docker.io / library / nginx : alpine
 | `bitnami/redis:7.4` | `docker.io/bitnami/redis:7.4` |
 | `ghcr.io/lorena/foguera:1.0` | Registro de GitHub, usuario `lorena`, repositorio `foguera`, etiqueta `1.0` |
 
+{{< ilustra id="ud03-nombre-imagen" alt="El nombre completo docker.io/library/nginx:alpine por partes: registro, usuario u organización, repositorio y etiqueta. Si solo se escribe nginx, Docker completa el resto y pone la etiqueta latest." pie="Lo gris lo pone Docker si no lo escribes." >}}
+
 ### Las etiquetas
 
 Una misma imagen puede tener **varias etiquetas**, igual que una persona puede tener nombre y mote:

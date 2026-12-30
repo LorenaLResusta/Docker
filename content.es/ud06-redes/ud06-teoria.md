@@ -63,6 +63,8 @@ wget: bad address 'servidor'
 
 Y usar la IP no es buena idea: **cambia** cada vez que se recrea el contenedor.
 
+{{< ilustra id="ud06-dns" alt="En la red por defecto los contenedores solo se encuentran por IP, y la IP cambia al recrearlos. En una red propia se encuentran por su nombre: web llama a db." pie="En una red propia se llama por el nombre, que no cambia." >}}
+
 ---
 
 ## 3. Redes propias: DNS incluido
@@ -117,6 +119,8 @@ Dentro de una red, los contenedores se hablan por **cualquier** puerto, sin `-p`
 
 > [!CAUTION]
 > Publicar el puerto 3306 de MariaDB «para probar» con `-p 3306:3306` lo deja abierto a toda la red, y Docker añade sus reglas al cortafuegos **por delante** de las tuyas: aunque `ufw` diga que el 3306 está cerrado, quedará abierto. Si necesitas entrar desde el equipo, `-p 127.0.0.1:3306:3306`.
+
+{{< ilustra id="ud06-publicar" alt="La web publica el puerto 8080 y se ve desde fuera. La base de datos no publica ninguno: la web llega a ella por la red interna, pero desde fuera no se puede entrar." pie="Solo se publica lo que tiene que verse desde fuera." >}}
 
 ---
 

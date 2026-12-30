@@ -41,6 +41,8 @@ Si una base de datos guarda sus ficheros en la capa del contenedor, **al actuali
 | **Montaje de carpeta** (*bind mount*) | `-v /ruta/del/equipo:/ruta` | En la carpeta que tú elijas | **Desarrollo** (editar código y verlo al momento) y ficheros de configuración |
 | **tmpfs** | `--tmpfs /ruta` | En memoria RAM; desaparece al parar | Ficheros temporales o que no deben tocar el disco |
 
+{{< ilustra id="ud05-tres-formas" alt="Un contenedor puede guardar datos en tres sitios: un volumen, en una zona que gestiona Docker; una carpeta de tu equipo; o tmpfs, en la memoria, que desaparece al parar." pie="Lo que cambia es dónde quedan los datos cuando el contenedor se va." >}}
+
 Una comparación: el **volumen** es un trastero que te alquila la comunidad (lo gestionan ellos, tú solo sabes su número); la **carpeta montada** es tu propio armario que llevas a la casa; **tmpfs** es la mesa de la cocina: útil mientras cocinas, pero se recoge al terminar.
 
 ---

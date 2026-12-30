@@ -20,6 +20,8 @@ bookToc: true
 
 La comisión de una foguera quiere una web con WordPress. Para que funcione hacen falta Apache, PHP 8.4 con varias extensiones y MariaDB, con versiones que encajen entre sí. Tú lo instalas en tu portátil y funciona. Lo instalas en el servidor y… falla: allí hay PHP 8.2, falta una extensión y MariaDB es otra versión.
 
+{{< ilustra id="ud01-problema" alt="Una aplicación que funciona en el portátil de Ana, con PHP 8.4, falla en el de Luis, con PHP 7, y en el servidor, sin la biblioteca. Dentro de un contenedor viaja con todo lo que necesita y funciona igual en los tres." pie="El contenedor lleva dentro lo que la aplicación necesita." >}}
+
 Docker resuelve esto **empaquetando la aplicación junto con todo lo que necesita** (programas, bibliotecas, configuración) en una **imagen**. Esa imagen se ejecuta igual en tu portátil, en el servidor del instituto o en la nube.
 
 > [!IMPORTANT]

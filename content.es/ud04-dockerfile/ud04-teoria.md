@@ -121,6 +121,8 @@ Bona vesprada des del contenidor b3f35387401e
 | `docker run img sh` | Ejecuta `sh` (**sustituye** a `CMD`) | Ejecuta `python app.py sh` (se **añade** como argumento) |
 | Uso típico | Imágenes de aplicaciones: fácil entrar con `sh` | Imágenes que son «un programa»: `docker run mi-herramienta --version` |
 
+{{< ilustra id="ud04-cmd-entrypoint" alt="CMD es la orden por defecto: si se escribe otra al arrancar, la sustituye. ENTRYPOINT es fijo: lo que se escribe al arrancar se añade detrás como argumento." pie="Al escribir algo tras el nombre de la imagen, CMD se cambia y ENTRYPOINT se queda." >}}
+
 > [!TIP]
 > Escribe siempre `CMD` y `ENTRYPOINT` en **formato JSON** (`["programa", "arg"]`). En formato texto (`CMD python app.py`) se ejecutan a través de `sh` y el programa no recibe bien las señales para pararse: `docker stop` tardará 10 segundos y lo acabará matando.
 
@@ -158,6 +160,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 ```
+
+{{< ilustra id="ud04-cache" alt="Dos órdenes para el mismo Dockerfile. Si se copia todo el código antes de instalar dependencias, cambiar una línea obliga a instalarlas otra vez. Si primero se copia la lista de dependencias y se instala, al cambiar el código solo se rehace la última capa." pie="Se rehace desde la primera capa que cambia: lo que cambia mucho, al final." >}}
 
 ### `.dockerignore`
 
